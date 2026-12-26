@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Админка клиники</title>
+  <meta name="description" content="Страница для сотрудников клиники: цены, врачи, акции и филиалы на сайте." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f4f7f7" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <div class="top__in">
+      <span class="brand"><span class="brand__icon" id="brandIcon" aria-hidden="true"></span><span><b id="brandName"></b><small>Админка сайта</small></span></span>
+      <a class="btn btn--line" id="openSite" target="_blank" rel="noopener" hidden>Открыть сайт</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <h1 class="sr" id="pageTitle">Админка сайта клиники</h1>
+    <p class="note" id="demoNote" hidden>
+      <span><b>Режим показа:</b> правки видны только в этом браузере.</span>
+      <button class="link" type="button" id="resetBtn" hidden>Вернуть как было</button>
+    </p>
+
+    <form class="login card" id="login" hidden novalidate>
+      <h2>Вход для сотрудников</h2>
+      <label class="field"><span>Кодовое слово</span>
+        <input id="keyInput" type="password" autocomplete="current-password" aria-describedby="keyErr" /></label>
+      <p class="err" id="keyErr" role="alert"></p>
+      <button class="btn btn--main" type="submit" id="loginBtn">Войти</button>
+    </form>
+
+    <div id="app" hidden>
+      <div class="tabs" role="tablist" aria-label="Разделы" id="tabs"></div>
+      <section id="panel" role="tabpanel" tabindex="-1"></section>
+    </div>
+    <div class="state" id="state" role="status">Загружаем данные сайта…</div>
+    <button class="link link--exit" type="button" id="exitBtn" hidden>Выйти</button>
+  </main>
+
+  <div class="bar" id="bar" aria-hidden="true" inert>
+    <div class="bar__in">
+      <span id="barText"></span>
+      <button class="btn btn--line" type="button" id="undoBtn">Отменить</button>
+      <button class="btn btn--main" type="button" id="saveBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="clients.js?v=20"></script>
+  <script src="data.js?v=9"></script>
+  <script src="table.js?v=1"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
